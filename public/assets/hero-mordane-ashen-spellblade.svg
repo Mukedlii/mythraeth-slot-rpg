@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640">
+<defs><linearGradient id="bg" x2="0.8" y2="1"><stop stop-color="#30130f"/><stop offset="1" stop-color="#080b18"/></linearGradient><radialGradient id="a"><stop stop-color="#ffad52" stop-opacity=".65"/><stop offset="1" stop-color="#ffad52" stop-opacity="0"/></radialGradient><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#ffe1b5"/><stop offset=".35" stop-color="#b84a28"/><stop offset="1" stop-color="#30130f"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<rect width="480" height="640" fill="url(#bg)"/><ellipse cx="245" cy="240" rx="210" ry="245" fill="url(#a)" filter="url(#blur)"/>
+<path d="M0 520L85 390 150 460 235 345 320 450 405 360 480 500V640H0Z" fill="#070a14" opacity=".8"/>
+<circle cx="240" cy="185" r="120" fill="none" stroke="#ffad52" stroke-opacity=".55" stroke-width="3"/><circle cx="240" cy="185" r="136" fill="none" stroke="#ffad52" stroke-opacity=".2" stroke-width="1" stroke-dasharray="5 12"/>
+<path d="M78 640Q90 420 170 360L240 330 310 360Q390 420 402 640Z" fill="url(#metal)" stroke="#ffad52" stroke-width="4"/>
+<path d="M170 365L120 430 170 500 240 460 310 500 360 430 310 365Z" fill="#b84a28" stroke="#ffe1b5" stroke-width="5"/>
+<path d="M180 190Q165 90 240 75Q325 85 300 210L285 285 190 280Z" fill="#c1c6d3" stroke="#ffad52" stroke-width="4"/>
+<path d="M180 165Q190 110 240 112Q295 110 300 165L292 260Q280 310 240 315Q200 310 188 260Z" fill="#ffe1b5" stroke="#b84a28" stroke-width="7"/>
+<path d="M190 205Q210 185 228 205M252 205Q270 185 290 205" fill="none" stroke="#30130f" stroke-width="9" stroke-linecap="round"/><path d="M226 250Q240 260 254 250" fill="none" stroke="#30130f" stroke-width="5" stroke-linecap="round"/>
+<path d="M180 160Q190 80 255 95Q290 105 305 165L280 150 260 125 230 150 200 142Z" fill="#c1c6d3" stroke="#ffad52" stroke-width="5"/>
+<path d="M170 360L130 400 85 365 105 310 180 335M310 360L350 400 395 365 375 310 300 335" fill="#b84a28" stroke="#ffad52" stroke-width="5"/>
+<path d="M240 355L215 430 240 500 265 430Z" fill="#ffad52" opacity=".8"/><path d="M205 385L240 420 275 385" fill="none" stroke="#ffe1b5" stroke-width="7"/>
+<path d="M90 390L45 525M390 390L435 525" stroke="#ffad52" stroke-width="8" opacity=".8"/>
+<g fill="none" stroke="#ffad52" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M370 520L390 120M350 155Q390 75 430 155Q390 230 350 155Z"/><circle cx="390" cy="155" r="22"/></g><path d="M0 590Q240 550 480 590" stroke="#ffad52" stroke-opacity=".55" stroke-width="2" fill="none"/><text x="24" y="42" fill="#ffad52" font-family="Georgia,serif" font-size="15" letter-spacing="4">FLAME · RUNEBORN</text><text x="24" y="602" fill="#fff1d2" font-family="Georgia,serif" font-size="25" font-weight="bold">Mordane</text><text x="25" y="626" fill="#ffad52" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">MAGE · LEGENDARY</text></svg>

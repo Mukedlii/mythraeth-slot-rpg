@@ -47,11 +47,18 @@ const gearNames: Record<GearSlot, string[]> = {
 };
 
 const initialHeroes: Hero[] = [
-  { id: "warden", name: "Aldric Stormguard", title: "The Oathbound", className: "Warrior", rarity: "Legendary", level: 45, hp: 248, power: 82, defense: 76, luck: 31, image: "/assets/hero-aldric-stormguard.svg", color: "blue", element: "Storm" },
-  { id: "frost", name: "Vaelith", title: "Queen of the Frozen Veil", className: "Mage", rarity: "Epic", level: 38, hp: 174, power: 91, defense: 43, luck: 55, image: "/assets/hero-vaelith-frost-mage.svg", color: "cyan", element: "Frost" },
-  { id: "demon", name: "Nyxara", title: "The Crimson Pact", className: "Assassin", rarity: "Epic", level: 36, hp: 156, power: 96, defense: 39, luck: 72, image: "/assets/hero-nyxara-shadow-assassin.svg", color: "red", element: "Shadow" },
-  { id: "angel", name: "Seraphine", title: "Dawn's Last Light", className: "Guardian", rarity: "Legendary", level: 40, hp: 232, power: 64, defense: 89, luck: 42, image: "/assets/hero-seraphine-dawn-guardian.svg", color: "gold", element: "Radiance" },
-  { id: "ranger", name: "Kaelen", title: "Whisper of the Wild", className: "Ranger", rarity: "Rare", level: 28, hp: 142, power: 73, defense: 41, luck: 66, image: "/assets/hero-aldric-stormguard.svg", color: "green", element: "Nature" }
+  { id: "warden", name: "Aldric Stormguard", title: "The Oathbound", className: "Warrior", rarity: "Legendary", level: 45, hp: 248, power: 82, defense: 76, luck: 31, image: "/assets/hero-aldric-stormguard.svg", color: "storm", element: "Storm" },
+  { id: "frost", name: "Vaelith", title: "Queen of the Frozen Veil", className: "Mage", rarity: "Epic", level: 38, hp: 174, power: 91, defense: 43, luck: 55, image: "/assets/hero-vaelith-frost-mage.svg", color: "ice", element: "Frost" },
+  { id: "demon", name: "Nyxara", title: "The Crimson Pact", className: "Assassin", rarity: "Epic", level: 36, hp: 156, power: 96, defense: 39, luck: 72, image: "/assets/hero-nyxara-shadow-assassin.svg", color: "shadow", element: "Shadow" },
+  { id: "angel", name: "Seraphine", title: "Dawn’s Last Light", className: "Guardian", rarity: "Legendary", level: 40, hp: 232, power: 64, defense: 89, luck: 42, image: "/assets/hero-seraphine-dawn-guardian.svg", color: "radiance", element: "Radiance" },
+  { id: "ranger", name: "Kaelen", title: "Whisper of the Wild", className: "Ranger", rarity: "Rare", level: 28, hp: 142, power: 73, defense: 41, luck: 66, image: "/assets/hero-kaelen-wildheart.svg", color: "forest", element: "Nature" },
+  { id: "mordane", name: "Mordane", title: "Ashen Spellblade", className: "Mage", rarity: "Legendary", level: 34, hp: 165, power: 99, defense: 48, luck: 57, image: "/assets/hero-mordane-ashen-spellblade.svg", color: "flame", element: "Flame" },
+  { id: "brunna", name: "Brunna Stonevein", title: "The Deepforge Bulwark", className: "Guardian", rarity: "Epic", level: 31, hp: 255, power: 58, defense: 92, luck: 28, image: "/assets/hero-brunna-stonevein.svg", color: "stone", element: "Stone" },
+  { id: "luneth", name: "Luneth", title: "Oracle of the Silver Moon", className: "Mage", rarity: "Mythic", level: 42, hp: 188, power: 104, defense: 52, luck: 81, image: "/assets/hero-luneth-silver-oracle.svg", color: "moon", element: "Moon" },
+  { id: "zahir", name: "Zahir al-Karim", title: "The Dune Reaver", className: "Warrior", rarity: "Rare", level: 29, hp: 182, power: 85, defense: 54, luck: 49, image: "/assets/hero-zahir-dune-reaver.svg", color: "sand", element: "Sand" },
+  { id: "aeryn", name: "Aeryn Skyshard", title: "Valkyrie of the Tempest", className: "Ranger", rarity: "Legendary", level: 39, hp: 211, power: 91, defense: 68, luck: 64, image: "/assets/hero-aeryn-skyshard.svg", color: "lightning", element: "Lightning" },
+  { id: "varkhul", name: "Varkhul", title: "The Emerald Deathlord", className: "Warrior", rarity: "Mythic", level: 44, hp: 278, power: 102, defense: 97, luck: 35, image: "/assets/hero-varkhul-deathlord.svg", color: "decay", element: "Decay" },
+  { id: "dravok", name: "Dravok", title: "The Last Dragonknight", className: "Warrior", rarity: "Mythic", level: 48, hp: 302, power: 112, defense: 101, luck: 58, image: "/assets/hero-dravok-dragonknight.svg", color: "dragon", element: "Dragon" }
 ];
 
 const enemies: Enemy[] = [
@@ -135,7 +142,12 @@ export default function MythraethGame() {
       const raw = localStorage.getItem("mythraeth-save-v1");
       if (raw) {
         const save = JSON.parse(raw);
-        if (Array.isArray(save.heroes) && save.heroes.length) setHeroes(save.heroes);
+        if (Array.isArray(save.heroes) && save.heroes.length) {
+          const savedById = new Map(save.heroes.map((hero: Hero) => [hero.id, hero]));
+          const refreshedRoster = initialHeroes.map(base => ({ ...base, ...(savedById.get(base.id) || {}), image: base.image, className: base.className, title: base.title, element: base.element }));
+          const extras = save.heroes.filter((hero: Hero) => !initialHeroes.some(base => base.id === hero.id));
+          setHeroes([...refreshedRoster, ...extras]);
+        }
         if (save.activeHeroId) setActiveHeroId(save.activeHeroId);
         if (typeof save.gold === "number") setGold(save.gold);
         if (typeof save.gems === "number") setGems(save.gems);
@@ -281,17 +293,12 @@ export default function MythraethGame() {
   const summon = () => {
     if (gems < 300) { showToast("Not enough gems. You need 300."); return; }
     setGems(v => v - 300);
-    const pool = [
-      { name: "Mordane", title: "Ashen Spellblade", className: "Mage", image: "/heroes/frost-queen.webp", color: "cyan", element: "Frost" },
-      { name: "Vesper", title: "The Veil Walker", className: "Assassin", image: "/heroes/lich-king.webp", color: "red", element: "Shadow" },
-      { name: "Elyra", title: "Keeper of First Light", className: "Guardian", image: "/heroes/iron-warlord.webp", color: "gold", element: "Radiance" },
-      { name: "Thorne", title: "Wildheart Sentinel", className: "Ranger", image: "/heroes/warden.webp", color: "green", element: "Nature" }
-    ];
+    const pool = initialHeroes;
     const found = pool[Math.floor(Math.random() * pool.length)];
     const rarity: Rarity = Math.random() > .88 ? "Legendary" : Math.random() > .48 ? "Epic" : "Rare";
-    const hero: Hero = { ...found, id: `summon-${Date.now()}`, rarity, level: 1, hp: 115 + Math.floor(Math.random()*35), power: 32 + Math.floor(Math.random()*24), defense: 24 + Math.floor(Math.random()*20), luck: 20 + Math.floor(Math.random()*30) };
+    const hero: Hero = { ...found, id: `recruit-${found.id}-${Date.now()}`, rarity, level: 1, hp: 115 + Math.floor(Math.random()*35), power: 32 + Math.floor(Math.random()*24), defense: 24 + Math.floor(Math.random()*20), luck: 20 + Math.floor(Math.random()*30) };
     setHeroes(list => [...list, hero]); setActiveHeroId(hero.id); setSummonCount(v => v + 1);
-    showToast(`${rarity} hero summoned: ${hero.name}!`);
+    showToast(`${rarity} hero recruited: ${hero.name}!`);
   };
 
   const claimQuest = (reward: number, label: string) => {
@@ -353,9 +360,9 @@ export default function MythraethGame() {
           <section className="armory-item-detail">{(()=>{const item=inventory.find(g=>g.id===selectedGearId)||inventory.find(g=>g.id==="stock-flameblade")||inventory[0];if(!item)return <span>Select an item from your inventory.</span>;const isEquipped=equipped[activeHeroId]?.[item.slot]===item.id;return <><div className="detail-art"><GearArt item={item}/></div><div className="detail-copy"><small className={`rarity-text ${rarityClass[item.rarity]}`}>{item.rarity.toUpperCase()} · {item.slot.toUpperCase()}</small><h3>{item.name} {item.upgradeLevel?"+ "+item.upgradeLevel:""}</h3><p>{gearBonusText(item)||item.description}</p><small className="upgrade-cost-label">UPGRADE LEVEL · +{item.upgradeLevel||0} / +10</small></div><div className="detail-actions"><button className="button button-blue" disabled={isEquipped} onClick={()=>equipGear(item)}><Shield size={13}/> {isEquipped?"EQUIPPED":"EQUIP"}</button><button className="button button-purple" disabled={(item.upgradeLevel||0)>=10} onClick={()=>upgradeGear(item)}><ArrowUpCircle size={13}/> UPGRADE · {fmt(rarityRank[item.rarity]*250*((item.upgradeLevel||0)+1))} G</button><button className="button button-gold" disabled={Object.values(equipped).some(slots=>Object.values(slots).includes(item.id))} onClick={()=>sellGear(item)}><Coins size={13}/> SELL</button></div></>;})()}</section>
         </div>}
 
-        {activeTab === "Home" && <div className="home-view"><div className="hero-banner"><img src="/heroes/warden.webp" alt="Runeborn champion"/><div><div className="eyebrow">WELCOME TO THE VEILFALL</div><h1>Your legend <em>begins.</em></h1><p>The old kingdoms have fallen. The runes have awakened. Gather your champions and reclaim the realms.</p><button className="button button-gold" onClick={()=>setActiveTab("Arena")}>ENTER THE ARENA <Swords size={16}/></button></div></div><div className="home-cards"><button onClick={()=>setActiveTab("Heroes")}><Shield/><b>Hero Collection</b><span>Manage your champions</span></button><button onClick={()=>setActiveTab("Dungeon")}><Castle/><b>Ancient Dungeons</b><span>Explore the forgotten halls</span></button><button onClick={()=>setActiveTab("Shop")}><Sparkles/><b>Summoning Altar</b><span>Discover new Runeborn</span></button></div></div>}
+        {activeTab === "Home" && <div className="home-view"><div className="hero-banner"><img src={activeHero.image} alt="Runeborn champion"/><div><div className="eyebrow">WELCOME TO THE VEILFALL</div><h1>Your legend <em>begins.</em></h1><p>The old kingdoms have fallen. The runes have awakened. Gather your champions and reclaim the realms.</p><button className="button button-gold" onClick={()=>setActiveTab("Arena")}>ENTER THE ARENA <Swords size={16}/></button></div></div><div className="home-cards"><button onClick={()=>setActiveTab("Heroes")}><Shield/><b>Hero Collection</b><span>Manage your champions</span></button><button onClick={()=>setActiveTab("Dungeon")}><Castle/><b>Ancient Dungeons</b><span>Explore the forgotten halls</span></button><button onClick={()=>setActiveTab("Shop")}><Sparkles/><b>Recruitment Hall</b><span>Meet new champions</span></button></div></div>}
 
-        {activeTab === "Shop" && <div className="summon-view"><div className="summon-art"><div className="summon-orbit"/><Sparkles size={64}/><span>THE ASTRAL ALTAR</span></div><div className="page-heading"><div className="eyebrow">CALL UPON THE ANCIENTS</div><h1>Summon the <em>Runeborn</em></h1><p>Spend 300 crystals to discover a new champion.</p></div><button className="button button-purple summon-button" onClick={summon}><Sparkles size={18}/> SUMMON HERO · 300 <Gem size={17}/></button><small className="muted">Your new hero is added to your collection and selected automatically.</small></div>}
+        {activeTab === "Shop" && <div className="summon-view"><div className="summon-art"><div className="summon-orbit"/><Sparkles size={64}/><span>THE ASTRAL ALTAR</span></div><div className="page-heading"><div className="eyebrow">CALL UPON THE ANCIENTS</div><h1>Recruit a <em>Runeborn</em></h1><p>Spend 300 crystals to discover a new champion.</p></div><button className="button button-purple summon-button" onClick={summon}><Sparkles size={18}/> RECRUIT HERO · 300 <Gem size={17}/></button><small className="muted">Your new hero is added to your collection and selected automatically.</small></div>}
 
         {activeTab === "Dungeon" && <div className="simple-view"><div className="page-heading"><div className="eyebrow">DESCEND INTO DARKNESS</div><h1>Ancient <em>Dungeons</em></h1><p>Three forgotten gates stand before you. Their secrets are not freely given.</p></div><div className="dungeon-grid">{["The Hollow Keep","Frostgrave Depths","Ashen Cathedral"].map((name,i)=><article key={name}><div className="dungeon-symbol">{i===0?<Castle/>:i===1?<Sparkles/>:<Flame/>}</div><span className="eyebrow">DUNGEON 0{i+1}</span><h3>{name}</h3><p>{["A fortress swallowed by the Veil.","A frozen labyrinth beneath the mountains.","A sanctuary consumed by old fire."][i]}</p><b>RECOMMENDED POWER · {120+i*55}</b><button className="button button-blue" onClick={()=>showToast("Dungeon expedition is coming in the next chapter.")}>PREPARE EXPEDITION</button></article>)}</div></div>}
 

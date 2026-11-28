@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "MYTHRAETH — Rise of the Runeborn",
-  description: "A dark fantasy hero-collection RPG. Build your squad, enter the arena, become a legend.",
+  description: "An original dark-fantasy RPG. Gather the Runeborn, forge your gear and defend the realms.",
   applicationName: "MYTHRAETH"
 };
 
